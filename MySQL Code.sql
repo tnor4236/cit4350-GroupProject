@@ -19,6 +19,24 @@ USE `create_tables.sql` ;
 
 -- -----------------------------------------------------
 -- Table `create_tables.sql`.`Student`
+-- Studentid the numberid given to the student
+-- collegeyear the year of college someone is in
+-- WellBeingRating The overall wellbeing for a person
+-- ExerciseID exercise number id
+-- exercisename the name of the exercise 
+-- Studentid the numberid given to the student
+-- ExerciseID exercise number id
+-- DaysPerWeek days per week for student
+-- MinutesPerSession min per session for exercise
+-- selfcareid stores a unique identifcation number assigned each self care activity
+-- ActivityName the activity name the person is doing 
+--  Studentid the numberid given to the student
+-- selfcareid stores a unique identifcation number assigned each self care activity
+-- Frequency records how frequently the student partcipates in the self care activity
+-- sleepid stores a unique identification number assigned to each sleep record
+-- Studentid the numberid given to the student
+-- sleepperiod records the students sleep period
+-- avaragehours stores the student avarage number of hours of sleep
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `create_tables.sql`.`Student` (
   The number id` StudentID` VARCHAR(10) NOT NULL,
