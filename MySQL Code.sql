@@ -127,31 +127,6 @@ CREATE TABLE IF NOT EXISTS `create_tables.sql`.`SleepLog` (
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
--- 1. Lookup table for benefits (allows each benefit to map to many exercises)
-CREATE TABLE IF NOT EXISTS `create_tables.sql`.`Benefits` (
-  `BenefitID` INT NOT NULL,
-  `Benefit` VARCHAR(40) NOT NULL,
-  PRIMARY KEY (`BenefitID`)
-) ENGINE = InnoDB;
-
--- 2. Many-to-many junction table connecting ExerciseTypes and Benefits
-CREATE TABLE IF NOT EXISTS `create_tables.sql`.`ExerciseBenefits` (
-  `ExerciseID` VARCHAR(10) NOT NULL,
-  `BenefitID` INT NOT NULL,
-  PRIMARY KEY (`ExerciseID`, `BenefitID`),
-  INDEX `fk_ExerciseBenefits_Benefits_idx` (`BenefitID` ASC),
-  CONSTRAINT `fk_ExerciseBenefits_ExerciseTypes`
-    FOREIGN KEY (`ExerciseID`)
-    REFERENCES `create_tables.sql`.`ExerciseTypes` (`ExerciseID`)
-    ON DELETE NO ACTION
-    ON UPDATE NO ACTION,
-  CONSTRAINT `fk_ExerciseBenefits_Benefits`
-    FOREIGN KEY (`BenefitID`)
-    REFERENCES `create_tables.sql`.`Benefits` (`BenefitID`)
-    ON DELETE NO ACTION
-    ON UPDATE NO ACTION
-) ENGINE = InnoDB;
-
 USE `create_tables.sql` ;
 
 -- -----------------------------------------------------
