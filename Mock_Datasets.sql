@@ -89,7 +89,19 @@ LEFT JOIN `StudentExerciseRecords` AS ser
 GROUP BY et.`ExerciseID`, `ExerciseName`
 ORDER BY `StudentExerciseCount` DESC, `ExerciseName` ASC;
 
-SELECT DayType,
-ROUND(AVG(Sleep_Hours), 2) AS AverageSleep
-FROM SleepLog
-GROUP BY DayType;
+USE `create_tables.sql`;
+
+SELECT scl.`StudentID`, sct.`ActivityName`, scl.`Frequency`
+FROM `SelfCareLog` AS scl
+INNER JOIN `SelfCareTypes` AS sct
+  ON scl.`SelfCareID` = sct.`SelfCareID`
+ORDER BY
+  CASE scl.`Frequency`
+    WHEN 'Daily' THEN 1
+    WHEN '5x per week' THEN 2
+    WHEN '4x per week' THEN 3
+    WHEN '3x per week' THEN 4
+    WHEN '2x per week' THEN 5
+    ELSE 99
+  END ASC,
+  scl.`StudentID` ASC;
