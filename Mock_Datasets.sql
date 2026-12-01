@@ -82,9 +82,12 @@ INSERT INTO `SleepLog` (`SleepID`, `StudentID`, `SleepPeriod`, `AverageHours`) V
   (9, 'S009', 'Irregular', 5.8),
   (10, 'S010', 'Night', 7.6);
 
-SELECT *
-FROM SleepLog
-ORDER BY StudentID, DaysPerWeek;
+SELECT `ExerciseID`, `ExerciseName`, COUNT(ser.`StudentID`) AS StudentExerciseCount
+FROM `ExerciseTypes` AS et
+LEFT JOIN `StudentExerciseRecords` AS ser
+  ON et.`ExerciseID` = ser.`ExerciseID`
+GROUP BY `ExerciseID`, `ExerciseName`
+ORDER BY `StudentExerciseCount` DESC, `ExerciseName` ASC;
 
 SELECT DayType,
 ROUND(AVG(Sleep_Hours), 2) AS AverageSleep
