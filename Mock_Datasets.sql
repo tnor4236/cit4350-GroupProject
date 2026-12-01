@@ -1,59 +1,83 @@
 Mock Datasets
-Example (ID, Exercise Type(s), Exercise Minutes, Exercise days per week, Selfcare activity(s), Selfcare Frequency, Average Sleep Hours, Sleep period, Well 
-being rate
-Student 1 (1, 'Running, Weightlifting', 45, 4, 'Meditation, Reading', 'Daily', 7.5, '10:30 PM - 6:00 AM', 8)
-Student 2 (2, 'Yoga, Cycling', 60, 3, 'Journaling, Skincare Routine', '3 times a week', 8.0, '11:00 PM - 7:00 AM', 9)
-Student 3 (3, 'Swimming', 30, 2, 'Bubble Bath, Aromatherapy', 'Weekly', 6.5, '12:00 AM - 6:30 AM', 6)
-Student 4 (4, 'HIIT, Pilates', 50, 5, 'Mindfulness Walking', 'Daily', 7.0, '10:00 PM - 5:00 AM', 7)
-Student 5 (5, 'Walking, Calisthenics', 40, 6, 'Digital Detox, Reading', '2 times a week', 8.5, '9:30 PM - 6:00 AM', 9)
-Student 6 (6, 'Powerlifting', 90, 4, 'Massage Therapy', 'Bi-weekly', 6.0, '1:00 AM - 7:00 AM', 5)
-Student 7 (7, 'Rock Climbing, Jogging', 75, 3, 'Gratitude Journaling', 'Daily', 7.2, '11:15 PM - 6:30 AM', 8)
-Student 8 (8, 'CrossFit', 60, 5, 'Sauna, Stretches', '4 times a week', 7.8, '10:45 PM - 6:30 AM', 8)
-Student 9 (9, 'None', 0, 0, 'Listening to Podcasts', 'Daily', 5.5, '2:00 AM - 7:30 AM', 4)
-Student 10 (10, 'Tennis, Rowing', 65, 3, 'Painting, Deep Breathing', 'Weekly', 8.2, '10:00 PM - 6:15 AM', 9)
+USE `create_tables.sql`;
 
+-- 1. Student (10 rows)
+INSERT INTO `Student` (`StudentID`, `CollegeYear`, `WellBeingRating`) VALUES
+  ('S001', 'Freshman', 'High'),
+  ('S002', 'Sophomore', 'Moderate'),
+  ('S003', 'Junior', 'High'),
+  ('S004', 'Senior', 'Low'),
+  ('S005', 'Freshman', 'Moderate'),
+  ('S006', 'Junior', 'High'),
+  ('S007', 'Senior', 'Moderate'),
+  ('S008', 'Sophomore', 'High'),
+  ('S009', 'Freshman', 'Low'),
+  ('S010', 'Graduate', 'High');
 
-Sleep Data
-INSERT INTO SleepLog (StudentID, DayType, DaysPerWeek, SleepHours) VALUES
-('01', 'School Night', 5, 6),
-('01', 'Weekends', 2, 8),
-('01', 'Exam Week', 7, 5),
+-- 2. ExerciseTypes (10 rows)
+INSERT INTO `ExerciseTypes` (`ExerciseID`, `ExerciseName`) VALUES
+  ('EX01', 'Running'),
+  ('EX02', 'Cycling'),
+  ('EX03', 'Swimming'),
+  ('EX04', 'Weightlifting'),
+  ('EX05', 'Yoga'),
+  ('EX06', 'Pilates'),
+  ('EX07', 'Jogging'),
+  ('EX08', 'Rowing'),
+  ('EX09', 'Walking'),
+  ('EX10', 'Hiking');
 
-('02', 'School Night', 5, 7),
-('02', 'Weekends', 2, 9),
-('02', 'Exam Week', 7, 6),
+-- 3. StudentExerciseRecords (10 rows)
+INSERT INTO `StudentExerciseRecords` (`StudentID`, `ExerciseID`, `DaysPerWeek`, `MinutesPerSession`) VALUES
+  ('S001', 'EX01', 4, 35),
+  ('S002', 'EX02', 3, 45),
+  ('S003', 'EX03', 5, 40),
+  ('S004', 'EX04', 3, 60),
+  ('S005', 'EX05', 4, 50),
+  ('S006', 'EX06', 3, 40),
+  ('S007', 'EX07', 4, 30),
+  ('S008', 'EX08', 5, 45),
+  ('S009', 'EX09', 2, 25),
+  ('S010', 'EX10', 4, 90);
 
-('03', 'School Night', 5, 6.5),
-('03', 'Weekends', 2, 8),
-('03', 'Exam Week', 7, 5.5),
+-- 4. SelfCareTypes (10 rows)
+INSERT INTO `SelfCareTypes` (`SelfCareID`, `ActivityName`) VALUES
+  (1, 'Meditation'),
+  (2, 'Journaling'),
+  (3, 'Stretching'),
+  (4, 'Breathwork'),
+  (5, 'Walk Outdoors'),
+  (6, 'Reading'),
+  (7, 'Gratitude Log'),
+  (8, 'Digital Detox'),
+  (9, 'Tea & Rest'),
+  (10, 'Mindfulness');
 
-('04', 'School Night', 5, 5),
-('04', 'Weekends', 2, 7),
-('04', 'Exam Week', 7, 6),
+-- 5. SelfCareLog (10 rows)
+INSERT INTO `SelfCareLog` (`StudentID`, `SelfCareID`, `Frequency`) VALUES
+  ('S001', 1, 'Daily'),
+  ('S002', 2, '4x per week'),
+  ('S003', 3, 'Daily'),
+  ('S004', 4, '2x per week'),
+  ('S005', 5, '5x per week'),
+  ('S006', 6, 'Daily'),
+  ('S007', 7, '3x per week'),
+  ('S008', 8, '4x per week'),
+  ('S009', 9, '2x per week'),
+  ('S010', 10, 'Daily');
 
-('05', 'School Night', 5, 7),
-('05', 'Weekends', 2, 8.5),
-('05', 'Exam Week', 7, 6),
-
-('06', 'School Night', 5, 6),
-('06', 'Weekends', 2, 7.5),
-('06', 'Exam Week', 7, 5),
-
-('07', 'School Night', 5, 8),
-('07', 'Weekends', 2, 9),
-('07', 'Exam Week', 7, 6.5),
-
-('08', 'School Night', 5, 5.5),
-('08', 'Weekends', 2, 8),
-('08', 'Exam Week', 7, 5.5),
-
-('09', 'School Night', 5, 7.5),
-('09', 'Weekends', 2, 9),
-('09', 'Exam Week', 7, 6.5),
-
-('10', 'School Night', 5, 6.5),
-('10', 'Weekends', 2, 8.5),
-('10', 'Exam Week', 7, 6);
+-- 6. SleepLog (10 rows)
+INSERT INTO `SleepLog` (`SleepID`, `StudentID`, `SleepPeriod`, `AverageHours`) VALUES
+  (1, 'S001', 'Night', 7.5),
+  (2, 'S002', 'Night', 6.8),
+  (3, 'S003', 'Night', 8.0),
+  (4, 'S004', 'Late Night', 5.5),
+  (5, 'S005', 'Night', 7.2),
+  (6, 'S006', 'Night', 7.8),
+  (7, 'S007', 'Night', 6.5),
+  (8, 'S008', 'Night', 8.2),
+  (9, 'S009', 'Irregular', 5.8),
+  (10, 'S010', 'Night', 7.6);
 
 SELECT *
 FROM SleepLog
