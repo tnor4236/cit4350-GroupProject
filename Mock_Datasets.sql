@@ -82,11 +82,11 @@ INSERT INTO `SleepLog` (`SleepID`, `StudentID`, `SleepPeriod`, `AverageHours`) V
   (9, 'S009', 'Irregular', 5.8),
   (10, 'S010', 'Night', 7.6);
 
-SELECT `ExerciseID`, `ExerciseName`, COUNT(ser.`StudentID`) AS StudentExerciseCount
+SELECT et.`ExerciseID`, `ExerciseName`, COUNT(ser.`StudentID`) AS StudentExerciseCount
 FROM `ExerciseTypes` AS et
 LEFT JOIN `StudentExerciseRecords` AS ser
   ON et.`ExerciseID` = ser.`ExerciseID`
-GROUP BY `ExerciseID`, `ExerciseName`
+GROUP BY et.`ExerciseID`, `ExerciseName`
 ORDER BY `StudentExerciseCount` DESC, `ExerciseName` ASC;
 
 SELECT DayType,
