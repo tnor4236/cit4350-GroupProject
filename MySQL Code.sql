@@ -117,7 +117,7 @@ CREATE TABLE IF NOT EXISTS `create_tables.sql`.`SleepLog` (
   `SleepID` INT NOT NULL,
   `StudentID` VARCHAR(10) NOT NULL,
   `SleepPeriod` VARCHAR(45) NULL,
-  `AverageHours` DECIMAL(4,1) NULL,
+  `AverageHours` DECIMAL(4,2) NULL,
   PRIMARY KEY (`SleepID`),
   INDEX `fk_SleepLog_Student_idx` (`StudentID` ASC),
   CONSTRAINT `fk_SleepLog_Student`
