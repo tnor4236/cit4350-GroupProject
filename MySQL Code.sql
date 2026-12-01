@@ -96,7 +96,7 @@ CREATE TABLE IF NOT EXISTS `create_tables.sql`.`SelfCareLog` (
   `StudentID` VARCHAR(10) NOT NULL,
   `SelfCareID` INT NOT NULL,
   `Frequency` VARCHAR(45) NULL,
-  PRIMARY KEY (`StudentID`, 'SelfCareID'),
+  PRIMARY KEY (`StudentID`, `SelfCareID`),
   CONSTRAINT `fk_SelfCareLog_Student`
     FOREIGN KEY (`StudentID`)
     REFERENCES `create_tables.sql`.`Student` (`StudentID`)
