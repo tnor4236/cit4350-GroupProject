@@ -1,7 +1,7 @@
 Mock Datasets
 USE `create_tables.sql`;
 
--- 1. Student (10 rows)
+-- 1. Student
 INSERT INTO `Student` (`StudentID`, `CollegeYear`, `WellBeingRating`) VALUES
   ('S001', 'Freshman', 'High'),
   ('S002', 'Sophomore', 'Moderate'),
@@ -14,7 +14,7 @@ INSERT INTO `Student` (`StudentID`, `CollegeYear`, `WellBeingRating`) VALUES
   ('S009', 'Freshman', 'Low'),
   ('S010', 'Graduate', 'High');
 
--- 2. ExerciseTypes (10 rows)
+-- 2. ExerciseTypes
 INSERT INTO `ExerciseTypes` (`ExerciseID`, `ExerciseName`) VALUES
   ('EX01', 'Running'),
   ('EX02', 'Cycling'),
@@ -27,11 +27,14 @@ INSERT INTO `ExerciseTypes` (`ExerciseID`, `ExerciseName`) VALUES
   ('EX09', 'Walking'),
   ('EX10', 'Hiking');
 
--- 3. StudentExerciseRecords (10 rows)
+-- 3. StudentExerciseRecords
 INSERT INTO `StudentExerciseRecords` (`StudentID`, `ExerciseID`, `DaysPerWeek`, `MinutesPerSession`) VALUES
   ('S001', 'EX01', 4, 35),
+  ('S001', 'EX05', 2, 45),
   ('S002', 'EX02', 3, 45),
+  ('S002', 'EX04', 2, 50),
   ('S003', 'EX03', 5, 40),
+  ('S003', 'EX06', 2, 35),
   ('S004', 'EX04', 3, 60),
   ('S005', 'EX05', 4, 50),
   ('S006', 'EX06', 3, 40),
@@ -40,7 +43,7 @@ INSERT INTO `StudentExerciseRecords` (`StudentID`, `ExerciseID`, `DaysPerWeek`, 
   ('S009', 'EX09', 2, 25),
   ('S010', 'EX10', 4, 90);
 
--- 4. SelfCareTypes (10 rows)
+-- 4. SelfCareTypes
 INSERT INTO `SelfCareTypes` (`SelfCareID`, `ActivityName`) VALUES
   (1, 'Meditation'),
   (2, 'Journaling'),
@@ -53,7 +56,7 @@ INSERT INTO `SelfCareTypes` (`SelfCareID`, `ActivityName`) VALUES
   (9, 'Tea & Rest'),
   (10, 'Mindfulness');
 
--- 5. SelfCareLog (10 rows)
+-- 5. SelfCareLog
 INSERT INTO `SelfCareLog` (`StudentID`, `SelfCareID`, `Frequency`) VALUES
   ('S001', 1, 'Daily'),
   ('S002', 2, '4x per week'),
@@ -66,7 +69,7 @@ INSERT INTO `SelfCareLog` (`StudentID`, `SelfCareID`, `Frequency`) VALUES
   ('S009', 9, '2x per week'),
   ('S010', 10, 'Daily');
 
--- 6. SleepLog (10 rows)
+-- 6. SleepLog
 INSERT INTO `SleepLog` (`SleepID`, `StudentID`, `SleepPeriod`, `AverageHours`) VALUES
   (1, 'S001', 'Night', 7.5),
   (2, 'S002', 'Night', 6.8),
