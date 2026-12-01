@@ -82,6 +82,7 @@ INSERT INTO `SleepLog` (`SleepID`, `StudentID`, `SleepPeriod`, `AverageHours`) V
   (9, 'S009', 'Irregular', 5.8),
   (10, 'S010', 'Night', 7.6);
 
+-- Question #1
 SELECT et.`ExerciseID`, `ExerciseName`, COUNT(ser.`StudentID`) AS StudentExerciseCount
 FROM `ExerciseTypes` AS et
 LEFT JOIN `StudentExerciseRecords` AS ser
@@ -89,7 +90,7 @@ LEFT JOIN `StudentExerciseRecords` AS ser
 GROUP BY et.`ExerciseID`, `ExerciseName`
 ORDER BY `StudentExerciseCount` DESC, `ExerciseName` ASC;
 
-
+--Question #2
 SELECT scl.`StudentID`, sct.`ActivityName`, scl.`Frequency`
 FROM `SelfCareLog` AS scl
 INNER JOIN `SelfCareTypes` AS sct
@@ -105,7 +106,7 @@ ORDER BY
   END ASC,
   scl.`StudentID` ASC;
 
-
+-- Question #3
 SELECT s.`WellBeingRating`, ROUND(AVG(sl.`AverageHours`), 1) AS AvgSleepHours, COUNT(sl.`SleepID`) AS LogCount
 FROM `Student` AS s
 INNER JOIN `SleepLog` AS sl
