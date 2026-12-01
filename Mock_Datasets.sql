@@ -89,7 +89,6 @@ LEFT JOIN `StudentExerciseRecords` AS ser
 GROUP BY et.`ExerciseID`, `ExerciseName`
 ORDER BY `StudentExerciseCount` DESC, `ExerciseName` ASC;
 
-USE `create_tables.sql`;
 
 SELECT scl.`StudentID`, sct.`ActivityName`, scl.`Frequency`
 FROM `SelfCareLog` AS scl
@@ -105,3 +104,17 @@ ORDER BY
     ELSE 99
   END ASC,
   scl.`StudentID` ASC;
+
+
+SELECT s.`WellBeingRating`, ROUND(AVG(sl.`AverageHours`), 1) AS AvgSleepHours, COUNT(sl.`SleepID`) AS LogCount
+FROM `Student` AS s
+INNER JOIN `SleepLog` AS sl
+  ON s.`StudentID` = sl.`StudentID`
+GROUP BY s.`WellBeingRating`
+ORDER BY
+  CASE s.`WellBeingRating`
+    WHEN 'High' THEN 1
+    WHEN 'Moderate' THEN 2
+    WHEN 'Low' THEN 3
+    ELSE 99
+  END ASC;
