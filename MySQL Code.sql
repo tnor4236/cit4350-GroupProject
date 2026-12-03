@@ -10,10 +10,6 @@ SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,N
 -- -----------------------------------------------------
 -- Schema create_tables.sql
 -- -----------------------------------------------------
-
--- -----------------------------------------------------
--- Schema create_tables.sql
--- -----------------------------------------------------
 CREATE SCHEMA IF NOT EXISTS `create_tables.sql` DEFAULT CHARACTER SET utf8 ;
 USE `create_tables.sql` ;
 
