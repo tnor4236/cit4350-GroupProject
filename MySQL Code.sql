@@ -14,6 +14,8 @@ CREATE SCHEMA IF NOT EXISTS `create_tables.sql` DEFAULT CHARACTER SET utf8 ;
 USE `create_tables.sql` ;
 
 -- -----------------------------------------------------
+-- Data Dictionary
+-- -----------------------------------------------------
 -- Table `create_tables.sql`.`Student`
 -- Studentid the numberid given to the student
 -- collegeyear the year of college someone is in
