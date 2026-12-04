@@ -10,21 +10,49 @@ SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,N
 -- -----------------------------------------------------
 -- Schema create_tables.sql
 -- -----------------------------------------------------
-CREATE SCHEMA IF NOT EXISTS `create_tables.sql` DEFAULT CHARACTER SET utf8 ;
-USE `create_tables.sql` ;
+CREATE SCHEMA IF NOT EXISTS `student_wellbeing`
+DEFAULT CHARACTER SET utf8mb4;
+
+USE `student_wellbeing`;
 
 -- -----------------------------------------------------
 -- Data Dictionary
 -- -----------------------------------------------------
--- Table `create_tables.sql`.`Student`
--- Studentid the numberid given to the student
--- collegeyear the year of college someone is in
--- WellBeingRating The overall wellbeing for a person
--- ExerciseID exercise number id
--- exercisename the name of the exercise 
--- Studentid the numberid given to the student
--- ExerciseID exercise number id
--- DaysPerWeek days per week for student
+-- Table: Student
+-- StudentID: VARCHAR(10), PK, unique student identifier
+-- CollegeYear: VARCHAR(20), student's year in college
+-- WellBeingRating: VARCHAR(20), overall wellbeing rating
+
+-- Table: ExerciseTypes
+-- ExerciseID: VARCHAR(10), PK, unique exercise identifier
+-- ExerciseName: VARCHAR(50), name of exericse
+
+-- Table: StudentExerciseRecords
+-- StudentID: VARCHAR(10), PK/FK, references Student
+-- ExerciseID VARCHAR(10), PK/FK, references ExerciseTypes
+-- DaysPerWeek: INT, exercise days per week
+
+-- Table: SelfCareTypes
+-- SelfCareID: INT, PK, unique self-care identifier
+-- ActivityName: VARCHAR(45), name of self-care activity
+
+-- Table: SelfCareLog
+-- StudentID: VARCHAR(10), PK/FK references Student
+-- SelfCareID: INT, PK/FK, references SelfCareTypes
+-- Frequency: VARCHAR(45), frequency of self-care activity
+
+-- Table: SleepLog
+-- SleepID INT, PK, unique sleep record identifier
+-- StudentID: VARCHAR(10), FK, references Student
+-- SleepPeriod: VARCHAR(45), student's sleep period
+-- AverageHours: DECIMAL(4,2), averagw hours of sleep
+
+-- PK = Primary Key
+-- Foreign Key
+
+-- -----------------------------------------------------
+-- Table: Student
+-- -----------------------------------------------------
 -- MinutesPerSession min per session for exercise
 -- selfcareid stores a unique identifcation number assigned each self care activity
 -- ActivityName the activity name the person is doing 
@@ -62,7 +90,8 @@ CREATE TABLE IF NOT EXISTS `create_tables.sql`.`StudentExerciseRecords` (
   `ExerciseID` VARCHAR(10) NOT NULL,
   `DaysPerWeek` INT NULL,
   `MinutesPerSession` INT NULL,
-  PRIMARY KEY (`StudentID`, `ExerciseID`),
+  PRIMARY KEY (`ExerciseRecordID`),
+  UNIQUE (`StudentID`, `ExerciseID`),
   INDEX `fk_StudentExerciseRecords_ExerciseTypes_idx` (`ExerciseID` ASC),
   CONSTRAINT `fk_StudentExerciseRecords_Student`
     FOREIGN KEY (`StudentID`)
@@ -81,7 +110,7 @@ ENGINE = InnoDB;
 -- Table `create_tables.sql`.`SelfCareTypes`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `create_tables.sql`.`SelfCareTypes` (
-  `SelfCareID` INT NOT NULL,
+  `SelfCareID` INT NOT NULL AUTO_INCREMENT,
   `ActivityName` VARCHAR(45) NULL,
   PRIMARY KEY (`SelfCareID`))
 ENGINE = InnoDB;
@@ -93,7 +122,8 @@ ENGINE = InnoDB;
 CREATE TABLE IF NOT EXISTS `create_tables.sql`.`SelfCareLog` (
   `StudentID` VARCHAR(10) NOT NULL,
   `SelfCareID` INT NOT NULL,
-  `Frequency` VARCHAR(45) NULL,
+  PRIMARY KEY (`SelfCareLogID`),
+  UNIQUE (`StudentID`, `SelfCareID`),
   PRIMARY KEY (`StudentID`, `SelfCareID`),
   CONSTRAINT `fk_SelfCareLog_Student`
     FOREIGN KEY (`StudentID`)
@@ -112,7 +142,7 @@ ENGINE = InnoDB;
 -- Table `create_tables.sql`.`SleepLog`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `create_tables.sql`.`SleepLog` (
-  `SleepID` INT NOT NULL,
+  `SleepID` INT NOT NULL AUTO_INCREMENT,
   `StudentID` VARCHAR(10) NOT NULL,
   `SleepPeriod` VARCHAR(45) NULL,
   `AverageHours` DECIMAL(4,2) NULL,
