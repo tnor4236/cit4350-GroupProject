@@ -6,7 +6,7 @@
 Our group chose SDG #3, Good Health and Well-Being because health is important for college students. 
 Between classes, assignments, and other responsibilities, students may have trouble finding time to exercise, get enough 
 sleep, and take care of themselves. These habits can affect their health and how they feel each day. Our project focuses on exercise, sleep, and 
-self-care to better understand how they relate to students overall well being.
+self-care to better understand how they relate to students overall well-being.
 
 ## Project Definition Data
 
@@ -31,13 +31,13 @@ We will use SQL queries to compare the information and look for patterns.
 
 
 The database project that is defined in this repository will focus on college student health data. This project will disperse an anonymous survey to college 
-students that will collect data based on the answers to the various questions. It will also collect data from various fitness apps, such as the run keeper app,
+students that will collect data based on the responses to the survey questions. It will also collect data from various fitness apps, such as the Runkeeper app,
 and from sleep tracking apps, such as the SleepCycle app, to augment the survey data. We will use this data to answer questions to help address the Good Health 
-and Well Being SDG. We will create queries using DDL to pull data from the database to form answers to these questions.
+and Well Being SDG. We will create queries to pull data from the database to form answers to these questions.
 
 ## Google Chat Channel
 
-Our group has used google chat for communication throughout the semester
+Our group has used Google Chat for communication throughout the semester
 
 Group Chat Name: CIT-4350-Group-Project-Chat
 
@@ -51,6 +51,6 @@ Link:[ Group Chat ](https://mail.google.com/mail/u/0/#chat/space/AAQAyapB2LU)
 
 [ ER Diagram ](https://github.com/tnor4236/cit4350-GroupProject/blob/main/UpdatedERDiagram.png)
 
-## Mock_Datasets Link
+## Mock Datasets and Queries Link
 
 [ Mock_Datasets ](https://github.com/tnor4236/cit4350-GroupProject/blob/main/Mock_Datasets.sql)
