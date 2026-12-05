@@ -10,10 +10,8 @@ SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,N
 -- -----------------------------------------------------
 -- Schema create_tables.sql
 -- -----------------------------------------------------
-CREATE SCHEMA IF NOT EXISTS `student_wellbeing`
-DEFAULT CHARACTER SET utf8mb4;
-
-USE `student_wellbeing`;
+CREATE SCHEMA IF NOT EXISTS `create_tables.sql` DEFAULT CHARACTER SET utf8 ;
+USE `create_tables.sql` ;
 
 -- -----------------------------------------------------
 -- Data Dictionary
@@ -90,8 +88,7 @@ CREATE TABLE IF NOT EXISTS `create_tables.sql`.`StudentExerciseRecords` (
   `ExerciseID` VARCHAR(10) NOT NULL,
   `DaysPerWeek` INT NULL,
   `MinutesPerSession` INT NULL,
-  PRIMARY KEY (`ExerciseRecordID`),
-  UNIQUE (`StudentID`, `ExerciseID`),
+  PRIMARY KEY (`StudentID`, `ExerciseID`),
   INDEX `fk_StudentExerciseRecords_ExerciseTypes_idx` (`ExerciseID` ASC),
   CONSTRAINT `fk_StudentExerciseRecords_Student`
     FOREIGN KEY (`StudentID`)
@@ -110,7 +107,7 @@ ENGINE = InnoDB;
 -- Table `create_tables.sql`.`SelfCareTypes`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `create_tables.sql`.`SelfCareTypes` (
-  `SelfCareID` INT NOT NULL AUTO_INCREMENT,
+  `SelfCareID` INT NOT NULL,
   `ActivityName` VARCHAR(45) NULL,
   PRIMARY KEY (`SelfCareID`))
 ENGINE = InnoDB;
@@ -122,8 +119,7 @@ ENGINE = InnoDB;
 CREATE TABLE IF NOT EXISTS `create_tables.sql`.`SelfCareLog` (
   `StudentID` VARCHAR(10) NOT NULL,
   `SelfCareID` INT NOT NULL,
-  PRIMARY KEY (`SelfCareLogID`),
-  UNIQUE (`StudentID`, `SelfCareID`),
+  `Frequency` VARCHAR(45) NULL,
   PRIMARY KEY (`StudentID`, `SelfCareID`),
   CONSTRAINT `fk_SelfCareLog_Student`
     FOREIGN KEY (`StudentID`)
@@ -142,7 +138,7 @@ ENGINE = InnoDB;
 -- Table `create_tables.sql`.`SleepLog`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `create_tables.sql`.`SleepLog` (
-  `SleepID` INT NOT NULL AUTO_INCREMENT,
+  `SleepID` INT NOT NULL,
   `StudentID` VARCHAR(10) NOT NULL,
   `SleepPeriod` VARCHAR(45) NULL,
   `AverageHours` DECIMAL(4,2) NULL,
