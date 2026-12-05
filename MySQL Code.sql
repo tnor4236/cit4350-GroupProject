@@ -27,8 +27,9 @@ USE `create_tables.sql` ;
 
 -- Table: StudentExerciseRecords
 -- StudentID: VARCHAR(10), PK/FK, references Student
--- ExerciseID VARCHAR(10), PK/FK, references ExerciseTypes
+-- ExerciseID: VARCHAR(10), PK/FK, references ExerciseTypes
 -- DaysPerWeek: INT, exercise days per week
+-- MinutesPerSession: INT, length of execrcise in minutes 
 
 -- Table: SelfCareTypes
 -- SelfCareID: INT, PK, unique self-care identifier
@@ -51,17 +52,6 @@ USE `create_tables.sql` ;
 -- -----------------------------------------------------
 -- Table: Student
 -- -----------------------------------------------------
--- MinutesPerSession min per session for exercise
--- selfcareid stores a unique identifcation number assigned each self care activity
--- ActivityName the activity name the person is doing 
---  Studentid the numberid given to the student
--- selfcareid stores a unique identifcation number assigned each self care activity
--- Frequency records how frequently the student partcipates in the self care activity
--- sleepid stores a unique identification number assigned to each sleep record
--- Studentid the numberid given to the student
--- sleepperiod records the students sleep period
--- avaragehours stores the student avarage number of hours of sleep
--- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `create_tables.sql`.`Student` (
   `StudentID` VARCHAR(10) NOT NULL,
   `CollegeYear` VARCHAR(20) NULL,
@@ -71,7 +61,7 @@ ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `create_tables.sql`.`ExerciseTypes`
+-- Table ExerciseTypes
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `create_tables.sql`.`ExerciseTypes` (
   `ExerciseID` VARCHAR(10) NOT NULL,
@@ -81,7 +71,7 @@ ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `create_tables.sql`.`StudentExerciseRecords`
+-- Table StudentExerciseRecords
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `create_tables.sql`.`StudentExerciseRecords` (
   `StudentID` VARCHAR(10) NOT NULL,
@@ -104,7 +94,7 @@ ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `create_tables.sql`.`SelfCareTypes`
+-- Table SelfCareTypes
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `create_tables.sql`.`SelfCareTypes` (
   `SelfCareID` INT NOT NULL,
@@ -114,7 +104,7 @@ ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `create_tables.sql`.`SelfCareLog`
+-- Table SelfCareLog
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `create_tables.sql`.`SelfCareLog` (
   `StudentID` VARCHAR(10) NOT NULL,
@@ -135,7 +125,7 @@ ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `create_tables.sql`.`SleepLog`
+-- Table SleepLog
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `create_tables.sql`.`SleepLog` (
   `SleepID` INT NOT NULL,
