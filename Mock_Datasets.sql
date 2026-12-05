@@ -82,7 +82,8 @@ INSERT INTO `SleepLog` (`SleepID`, `StudentID`, `SleepPeriod`, `AverageHours`) V
   (9, 'S009', 'Irregular', 5.8),
   (10, 'S010', 'Night', 7.6);
 
--- Question #1
+-- Question: What types of exercise are most common among college students?
+-- This query gets the ExerciseID, name and count of exercises so that the most common exercises among student can be determined
 SELECT et.`ExerciseID`, `ExerciseName`, COUNT(ser.`StudentID`) AS StudentExerciseCount
 FROM `ExerciseTypes` AS et
 LEFT JOIN `StudentExerciseRecords` AS ser
@@ -90,7 +91,9 @@ LEFT JOIN `StudentExerciseRecords` AS ser
 GROUP BY et.`ExerciseID`, `ExerciseName`
 ORDER BY `StudentExerciseCount` DESC, `ExerciseName` ASC;
 
---Question #2
+-- Question: How often do students practice selfcare activities?
+-- This query gets the StudentID, name and frequency of selfcare activities so that the frequency of activities that students 
+-- particpate in can be determined
 SELECT scl.`StudentID`, sct.`ActivityName`, scl.`Frequency`
 FROM `SelfCareLog` AS scl
 INNER JOIN `SelfCareTypes` AS sct
@@ -106,7 +109,10 @@ ORDER BY
   END ASC,
   scl.`StudentID` ASC;
 
--- Question #3
+-- Question: Do students who get more sleep report better overall well-being?
+-- This query gets the well-being rating, an average of the sleep hours, and the count of sleep ID to determine the amount 
+-- of students with each well-being rating and their average hours of sleep. This will show any correlation between average sleep
+-- and a students well-being
 SELECT s.`WellBeingRating`, ROUND(AVG(sl.`AverageHours`), 1) AS AvgSleepHours, COUNT(sl.`SleepID`) AS LogCount
 FROM `Student` AS s
 INNER JOIN `SleepLog` AS sl
