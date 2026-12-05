@@ -22,7 +22,7 @@ Our database will help us answer three questions:
 
 1. What types of exercise are most common among college students?
 2. Do students who get more sleep report better overall well-being?
-3. What self-care activities are most common among students?
+3. How often do students practice different self-care activities?
    
 We will use SQL queries to compare the information and look for patterns.
 
