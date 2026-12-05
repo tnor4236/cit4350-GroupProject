@@ -49,7 +49,7 @@ Link:[ Group Chat ](https://mail.google.com/mail/u/0/#chat/space/AAQAyapB2LU)
 
 ## ER Diagram Link
 
-[ ER Diagram ](https://github.com/tnor4236/cit4350-GroupProject/blob/main/UpdatedERDiagram.png)
+[ ER Diagram ](https://github.com/tnor4236/cit4350-GroupProject/blob/main/ER%20Diagram.png)
 
 ## Mock Datasets and Queries Link
 
